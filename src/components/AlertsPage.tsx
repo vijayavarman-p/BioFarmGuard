@@ -244,6 +244,23 @@ export default function AlertsPage({ onNavigate, language }: AlertsPageProps) {
     const PriorityIcon = getPriorityIcon(alert.priority);
     const TypeIcon = getTypeIcon(alert.type);
 
+    const handleShare = () => {
+      if (navigator.share) {
+        navigator.share({
+          title: alert.title,
+          text: alert.description,
+          url: window.location.href
+        });
+      } else {
+        alert('Sharing is not supported on this device.');
+      }
+    };
+
+    const handleViewMap = () => {
+      // Open Google Maps with the location as a search query
+      window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(alert.location)}`, '_blank');
+    };
+
     return (
       <Card className={`border-l-4 ${alert.priority === 'high' ? 'border-l-red-500' : alert.priority === 'medium' ? 'border-l-yellow-500' : 'border-l-green-500'} ${!alert.read ? 'bg-blue-50' : 'bg-white'} shadow-sm hover:shadow-md transition-all duration-200`}>
         <CardHeader className="pb-3">
@@ -285,11 +302,21 @@ export default function AlertsPage({ onNavigate, language }: AlertsPageProps) {
         </CardHeader>
         <CardContent className="pt-0">
           <div className="flex gap-2">
-            <Button variant="outline" size="sm" className="flex-1">
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="flex-1"
+              onClick={handleViewMap}
+            >
               <MapPin className="w-3 h-3 mr-1" />
               {t.viewMap}
             </Button>
-            <Button variant="outline" size="sm" className="flex-1">
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="flex-1"
+              onClick={handleShare}
+            >
               <Share className="w-3 h-3 mr-1" />
               {t.shareAlert}
             </Button>

@@ -102,6 +102,9 @@ export default function LoginPage({ onLogin, onNavigate, language, setLanguage }
     email: '',
     password: ''
   });
+  const [aadhar, setAadhar] = useState('');
+  const [otp, setOtp] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
 
   const t = translations[language];
 
@@ -130,6 +133,21 @@ export default function LoginPage({ onLogin, onNavigate, language, setLanguage }
     e.preventDefault();
     // Demo login - in real app would validate credentials
     onLogin(selectedRole);
+  };
+
+  const handleSendOtp = () => {
+    // TODO: Integrate with backend to send OTP to Aadhar-linked mobile
+    setOtpSent(true);
+    alert('OTP sent to your Aadhar-linked mobile number.');
+  };
+
+  const handleVerifyOtp = () => {
+    // TODO: Verify OTP with backend
+    if (otp === '123456') { // Replace with actual verification
+      onLogin();
+    } else {
+      alert('Invalid OTP');
+    }
   };
 
   const currentRole = roleConfig[selectedRole!];
@@ -278,6 +296,53 @@ export default function LoginPage({ onLogin, onNavigate, language, setLanguage }
             </div>
           </CardContent>
         </Card>
+
+        {/* Aadhar Login Section */}
+        <div className="mt-8">
+          <Card className="border-0 shadow-lg bg-white/95 backdrop-blur-sm">
+            <CardHeader className="text-center">
+              <CardTitle className="text-2xl">Login with Aadhar</CardTitle>
+            </CardHeader>
+
+            <CardContent>
+              <div className="space-y-4">
+                <input
+                  type="text"
+                  placeholder="Enter Aadhar Number"
+                  value={aadhar}
+                  onChange={e => setAadhar(e.target.value)}
+                  maxLength={12}
+                  className="border p-2 w-full mb-4"
+                />
+                <Button
+                  onClick={handleSendOtp}
+                  disabled={aadhar.length !== 12}
+                  className="bg-blue-600 text-white px-4 py-2 rounded w-full mb-4"
+                >
+                  Send OTP
+                </Button>
+                {otpSent && (
+                  <>
+                    <input
+                      type="text"
+                      placeholder="Enter OTP"
+                      value={otp}
+                      onChange={e => setOtp(e.target.value)}
+                      maxLength={6}
+                      className="border p-2 w-full mb-4"
+                    />
+                    <Button
+                      onClick={handleVerifyOtp}
+                      className="bg-green-600 text-white px-4 py-2 rounded w-full"
+                    >
+                      Verify & Login
+                    </Button>
+                  </>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );

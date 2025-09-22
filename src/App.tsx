@@ -12,6 +12,8 @@ import CommunityPage from './components/CommunityPage';
 import ProfilePage from './components/ProfilePage';
 import SupportPage from './components/SupportPage';
 import AboutPage from './components/AboutPage';
+import ChatbotIcon from './components/ChatbotIcon';
+import ChatInterface from './components/ChatInterface';
 
 type UserRole = 'farmer' | 'vet' | 'authority' | null;
 type Language = 'en' | 'es' | 'fr' | 'pt';
@@ -21,6 +23,7 @@ export default function App() {
   const [userRole, setUserRole] = useState<UserRole>(null);
   const [language, setLanguage] = useState<Language>('en');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isChatOpen, setIsChatOpen] = useState(false);
 
   const handleLogin = (role: UserRole) => {
     setUserRole(role);
@@ -64,6 +67,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-background">
+      {isLoggedIn && (
+        <>
+          <ChatbotIcon onClick={() => setIsChatOpen(true)} />
+          <ChatInterface isOpen={isChatOpen} onClose={() => setIsChatOpen(false)} />
+        </>
+      )}
       <Tabs value={currentPage} onValueChange={setCurrentPage} className="w-full">
         <TabsList className="hidden">
           <TabsTrigger value="farmer-dashboard">Dashboard</TabsTrigger>
